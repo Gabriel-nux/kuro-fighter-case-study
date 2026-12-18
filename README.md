@@ -26,11 +26,11 @@ Este repositório é o estudo de caso público: arquitetura, decisões e número
 </p>
 
 <p align="center">
-  <a href="[LINK_DO_TRAILER]">
+  <a href="https://github.com/Gabriel-nux/kuro-fighter-case-study/releases/tag/v2.0.0">
     <img src="docs/media/Kuro_Fighter_2_Thumbnail_1920x1080.png" alt="Assistir ao trailer oficial de Kuro Fighter 2.0" width="100%">
   </a>
   <br>
-  <sub>Clique na capa para assistir ao trailer oficial.</sub>
+  <sub>Clique na capa para abrir a Release v2.0.0 com o trailer oficial em 1080p60.</sub>
 </p>
 
 ## Vitrine
@@ -129,13 +129,15 @@ Nos menus, A confirma e B volta. Qualquer tecla pode ser remapeada em Opções e
 
 ## Download
 
-Os binários ficam na aba **[Releases](https://github.com/Gabriel-nux/kuro-fighter-case-study/releases)**, nunca no histórico do Git:
+Os binários ficam na **[Release v2.0.0](https://github.com/Gabriel-nux/kuro-fighter-case-study/releases/tag/v2.0.0)**, nunca no histórico do Git:
 
 | Arquivo | Uso |
 |---|---|
 | `KuroFighter-Setup.exe` | instalador Windows x64 (não precisa de Java instalado) |
 | `KuroFighter-Portatil.zip` | versão portátil: extrair e abrir `KuroFighter.exe` |
+| `LEIA-ME.txt` | instalação e controles |
 | `SHA256SUMS.txt` | hashes SHA-256 dos dois arquivos |
+| `Kuro_Fighter_2_Trailer_Oficial_1080p60.mp4` | trailer oficial |
 
 SHA-256 do build atual:
 
