@@ -13,61 +13,21 @@
 
 # Kuro Fighter 2.0
 
-Jogo de luta 2D completo para Windows, escrito em Java puro, sem engine: 9 lutadores, 9 arenas vivas com plataformas, Modo História, Treino com hitboxes, online e replays.
-O motor é híbrido: uma simulação determinística em ponto fixo a 60 Hz, que não aloca memória durante a luta, separada de um render HD 1280 x 720 em Java2D.
-Este repositório é o estudo de caso público: arquitetura, decisões e números medidos. O código-fonte do jogo é fechado e não está aqui.
-
----
-
-## Trailer e gameplay
+Estudo de engenharia em Java puro, sem engine: um jogo de luta 2D completo para Windows com simulação determinística em ponto fixo a 60 Hz, que roda a **0,0 B/frame** durante a luta, render HD 1280 x 720 em Java2D e online por UDP lockstep.
+O jogo traz 9 lutadores, 9 arenas vivas com plataformas, Modo História, Treino com hitboxes, online e replays.
+Aqui estão a arquitetura, os benchmarks medidos e o executável para teste; o código-fonte permanece privado.
 
 <p align="center">
   <img src="docs/media/01_hero_combat_platforms.gif" alt="Kenji conecta uma sequência aérea e Reika rebate a bandeja de Alice" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Gabriel-nux/kuro-fighter-case-study/releases/tag/v2.0.0">
-    <img src="docs/media/Kuro_Fighter_2_Thumbnail_1920x1080.png" alt="Assistir ao trailer oficial de Kuro Fighter 2.0" width="100%">
-  </a>
-  <br>
-  <sub>Clique na capa para abrir a Release v2.0.0 com o trailer oficial em 1080p60.</sub>
+  <a href="https://github.com/Gabriel-nux/kuro-fighter-case-study/releases/download/v2.0.0/Kuro_Fighter_2_Trailer_Oficial_1080p60.mp4"><b>Trailer Oficial (1080p60)</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Gabriel-nux/kuro-fighter-case-study/releases/tag/v2.0.0"><b>Baixar na Release v2.0.0</b></a>
 </p>
 
-## Vitrine
-
-| Combate e precisão | Elenco e 9 arenas vivas |
-|:---:|:---:|
-| <img width="100%" alt="Tetsu apara o corte de Kenji e quebra a guarda" src="docs/media/02_parry_guard_crush.gif"> | <img width="100%" alt="Os nove lutadores em ação nas suas arenas" src="docs/media/03_roster_9_showcase.gif"> |
-| **Finalizações assinatura** | **Interface Kuro Arcade 2.0 e 36 visuais** |
-| <img width="100%" alt="Finalizações de Kenji, Kage e Kuro-Oni" src="docs/media/04_finisher_climax.gif"> | <img width="100%" alt="Seleção, confronto e armário de visuais" src="docs/media/05_ui_kuro_arcade_skins.gif"> |
-| **Modo História "A Fenda de Kuro"** | **Treino F1, online e replays** |
-| <img width="100%" alt="Capítulos, diálogos na arena viva e desbloqueio" src="docs/media/06_story_living_arena.gif"> | <img width="100%" alt="Hitboxes do Treino, sala online, controle e replays" src="docs/media/07_training_hitboxes_online.gif"> |
-
-## Elenco e arenas
-
-| Lutador | Título | Arquétipo | Vida | Arena | Liberação |
-|---|---|---|---:|---|---|
-| KENJI | Samurai | Equilibrado | 1000 | Costa do Torii | Inicial |
-| TETSU | Ronin | Rushdown | 920 | Bosque de Outono | Inicial |
-| REN | Shinobi | Técnico / Armadilhas | 950 | Telhados de Neo-Kuro | Inicial |
-| ALICE | Maid Anime | Rushdown ágil | 900 | Mercado Neon | Capítulo 1 |
-| REIKA | Piloto Plugsuit | Zoner / Pressão | 960 | Jaula 02 | Capítulo 2 |
-| ROXY | Demônia Punk | Brawler / Grappler | 1080 | Beco do Submundo | Capítulo 3 |
-| KAGE | Ceifador Sombrio | Bruiser / Sombras | 1150 | Ruínas Carmesim | Capítulo 4 |
-| VARKEN | Executor Pesado | Heavy / Juggernaut | 1200 | Ponte de Ferro | Capítulo 5 |
-| KURO-ONI | Chefe Final | Boss técnico | 1100 | Trono da Fenda | Capítulo final |
-
-Seleção de arena em matriz 3 x 3:
-
-| | | |
-|:---:|:---:|:---:|
-| Costa do Torii | Bosque de Outono | Telhados de Neo-Kuro |
-| Mercado Neon | Jaula 02 | Beco do Submundo |
-| Ruínas Carmesim | Ponte de Ferro | Trono da Fenda |
-
-- Cada arena tem 3 camadas em parallax, plataformas semissólidas, partículas e luzes próprias e tema musical autoral.
-- **36 visuais** (4 por lutador): o padrão de cada um mais **27 desbloqueáveis por maestria**, 3 missões por lutador, avaliadas no fim da partida.
-- Modo História em 6 capítulos: diálogo na arena, luta contra a CPU do capítulo, cerimônia de desbloqueio e epílogo.
+---
 
 ## Arquitetura
 
@@ -88,7 +48,7 @@ graph LR
 - **Combate.** Buffer de ação de 6 f, Parry de 6 f, Guard Crush, agarrão com Throw Tech, Target Combo, launcher, Special Cancel, escala de dano e gravidade, hit-stop em frames, barra EX e Finalização.
 - **Empacotamento.** Recursos num arquivo único cifrado com SHA-256 global e por entrada; bytecode ofuscado; runtime mínimo gerado por `jlink` (`java.base` + `java.desktop`); executável nativo e instalador Windows.
 
-## Benchmarks medidos
+## Números medidos
 
 Números da versão 2.0, medidos pelos testes do repositório privado nesta máquina de desenvolvimento.
 
@@ -112,6 +72,47 @@ Números da versão 2.0, medidos pelos testes do repositório privado nesta máq
 - O balanceamento foi medido CPU contra CPU (soak); a faixa de 35 a 65% de vitórias ainda não vale para todos os lutadores e depende de playtest humano.
 - O build ofuscado é exercitado por um teste de fumaça; as suítes rodam sobre as classes não ofuscadas.
 - O boot com o arquivo de recursos a frio, em disco lento, não foi medido.
+
+## Vitrine
+
+| Combate e precisão | Elenco e 9 arenas vivas |
+|:---:|:---:|
+| <img width="100%" alt="Tetsu apara o corte de Kenji e quebra a guarda" src="docs/media/02_parry_guard_crush.gif"> | <img width="100%" alt="Os nove lutadores em ação nas suas arenas" src="docs/media/03_roster_9_showcase.gif"> |
+| **Finalizações assinatura** | **Interface Kuro Arcade 2.0 e 36 visuais** |
+| <img width="100%" alt="Finalizações de Kenji, Kage e Kuro-Oni" src="docs/media/04_finisher_climax.gif"> | <img width="100%" alt="Seleção, confronto e armário de visuais" src="docs/media/05_ui_kuro_arcade_skins.gif"> |
+| **Modo História "A Fenda de Kuro"** | **Treino F1, online e replays** |
+| <img width="100%" alt="Capítulos, diálogos na arena viva e desbloqueio" src="docs/media/06_story_living_arena.gif"> | <img width="100%" alt="Hitboxes do Treino, sala online, controle e replays" src="docs/media/07_training_hitboxes_online.gif"> |
+
+## Elenco e arenas
+
+<details>
+<summary>Ver elenco (9 lutadores) e matriz 3×3 de arenas</summary>
+
+| Lutador | Título | Arquétipo | Vida | Arena | Liberação |
+|---|---|---|---:|---|---|
+| KENJI | Samurai | Equilibrado | 1000 | Costa do Torii | Inicial |
+| TETSU | Ronin | Rushdown | 920 | Bosque de Outono | Inicial |
+| REN | Shinobi | Técnico / Armadilhas | 950 | Telhados de Neo-Kuro | Inicial |
+| ALICE | Maid Anime | Rushdown ágil | 900 | Mercado Neon | Capítulo 1 |
+| REIKA | Piloto Plugsuit | Zoner / Pressão | 960 | Jaula 02 | Capítulo 2 |
+| ROXY | Demônia Punk | Brawler / Grappler | 1080 | Beco do Submundo | Capítulo 3 |
+| KAGE | Ceifador Sombrio | Bruiser / Sombras | 1150 | Ruínas Carmesim | Capítulo 4 |
+| VARKEN | Executor Pesado | Heavy / Juggernaut | 1200 | Ponte de Ferro | Capítulo 5 |
+| KURO-ONI | Chefe Final | Boss técnico | 1100 | Trono da Fenda | Capítulo final |
+
+Seleção de arena em matriz 3 x 3:
+
+| Coluna 1 | Coluna 2 | Coluna 3 |
+|:---:|:---:|:---:|
+| Costa do Torii | Bosque de Outono | Telhados de Neo-Kuro |
+| Mercado Neon | Jaula 02 | Beco do Submundo |
+| Ruínas Carmesim | Ponte de Ferro | Trono da Fenda |
+
+- Cada arena tem 3 camadas em parallax, plataformas semissólidas, partículas e luzes próprias e tema musical autoral.
+- **36 visuais** (4 por lutador): o padrão de cada um mais **27 desbloqueáveis por maestria**, 3 missões por lutador, avaliadas no fim da partida.
+- Modo História em 6 capítulos: diálogo na arena, luta contra a CPU do capítulo, cerimônia de desbloqueio e epílogo.
+
+</details>
 
 ## Controles
 
