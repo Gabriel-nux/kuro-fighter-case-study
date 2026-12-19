@@ -33,7 +33,7 @@ Aqui estão a arquitetura, os benchmarks medidos e o executável para teste; o c
 
 ```mermaid
 graph LR
-  IN["Entrada: teclado, XInput, rede"] --> SIM["Simulação 60 Hz<br/>ponto fixo, 640 x 360<br/>0,0 B/frame"]
+  IN["Entrada: teclado, XInput, DirectInput, rede"] --> SIM["Simulação 60 Hz<br/>ponto fixo, 640 x 360<br/>0,0 B/frame"]
   NET["Netcode<br/>UDP lockstep<br/>checksum a cada 60 f"] <--> SIM
   SIM --> REP["Replay determinístico<br/>só entradas + semente"]
   SIM -->|"estado somente leitura"| GFX["Render HD<br/>Java2D 1280 x 720"]
@@ -64,7 +64,7 @@ Números da versão 2.0, medidos pelos testes do repositório privado nesta máq
 | Arquivo de recursos | 2.093 arquivos, 269,3 MB, AES-256-CTR + SHA-256; build determinístico (hash idêntico em 3 builds) |
 | Bytecode de release | 216 classes ofuscadas, sem tabelas de linha ou variáveis locais |
 | Distribuição | `KuroFighter-Setup.exe` 300,6 MB, `KuroFighter-Portatil.zip` 302,2 MB |
-| Suíte de testes | **Java 1.304 PASS, 0 FAIL, 0 SKIP** (23 suítes) + **Python 92**, 0 pulados; 20 contratos JSON validados |
+| Suíte de testes | **Java 1.323 PASS, 0 FAIL, 0 SKIP** (23 suítes) + **Python 103**, 0 pulados; 20 contratos JSON validados |
 
 ### Limites conhecidos
 
@@ -126,7 +126,7 @@ Seleção de arena em matriz 3 x 3:
 | Finalização | LT + RT juntos | O + P juntos | Num7 + Num8 juntos |
 | Pausa | START | ENTER | BACKSPACE |
 
-Nos menus, A confirma e B volta. Qualquer tecla pode ser remapeada em Opções e Controles, que também tem um teste simultâneo de teclado para dois jogadores.
+Controle universal: Xbox/XInput tem prioridade; DualShock 4, DualSense, controles Nintendo e USB genérico (DirectInput) são lidos pela `winmm.dll` com perfil automático por fabricante, sem ler o mesmo controle duas vezes, e P1 e P2 podem usar tipos diferentes. Nos menus, A confirma e B volta. Qualquer tecla pode ser remapeada em Opções e Controles, que também tem um teste simultâneo de teclado para dois jogadores.
 
 ## Download
 
@@ -143,8 +143,8 @@ Os binários ficam na **[Release v2.0.0](https://github.com/Gabriel-nux/kuro-fig
 SHA-256 do build atual:
 
 ```text
-e7f06caa210d1128768ee865091b80fffb1d9a11fcd0e76d5e0568220e4b7614  KuroFighter-Setup.exe
-4b9cbb65e726b272790e6cbb5f2a83e30baba032fe0fc41ce60daa2ab8490712  KuroFighter-Portatil.zip
+ebc5040d047bdc557a77185a7c9bbf6e69c666931d574e892c0f0c1f1cc28528  KuroFighter-Setup.exe
+21f72d588e722bff25e49ee562ae1b4e2672e9542192c4f53f801c01bd453a7f  KuroFighter-Portatil.zip
 ```
 
 Conferência no PowerShell:
